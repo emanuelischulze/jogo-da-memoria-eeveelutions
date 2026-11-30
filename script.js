@@ -18,6 +18,7 @@ let secondCard = null;
 let lockBoard = false;
 let moves = 0;
 let matchedPairs = 0;
+let unflipTimeout = null;
 
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
@@ -28,6 +29,7 @@ function shuffle(array) {
 }
 
 function createBoard() {
+  clearTimeout(unflipTimeout);
   board.innerHTML = '';
   moves = 0;
   matchedPairs = 0;
@@ -95,7 +97,7 @@ function disableCards() {
 
 function unflipCards() {
   lockBoard = true;
-  setTimeout(() => {
+  unflipTimeout = setTimeout(() => {
     firstCard.classList.remove('flip');
     secondCard.classList.remove('flip');
     resetTurn();
